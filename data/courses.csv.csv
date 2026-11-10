@@ -1,0 +1,5 @@
+,,,,,,,
+code,title,year,instructor,theoryHours,labHourse,studentCount,roomType
+CSE101,Introduction to Computer Science ,1,John Doe,3,2,60,Lecture Hall
+CSE102,Data Structures,2,Jane Smith,3,2,45,ClassRoom
+CSE301,Database Management Systems,3,Alan Turing,3,0,40,Computer Lab
