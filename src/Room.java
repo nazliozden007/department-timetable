@@ -1,17 +1,27 @@
-package src;
-
 public class Room {
-    private String roomId;
-    private String roomType; // "Classroom" veya "Lab"
+    private String id;
+    private String type;
     private int capacity;
 
-    public Room(String roomId, String roomType, int capacity) {
-        this.roomId = roomId;
-        this.roomType = roomType;
+    public Room(String id, String type, int capacity) {
+        this.id = id;
+        this.type = type;
         this.capacity = capacity;
     }
 
-    public String getRoomId() { return roomId; }
-    public String getRoomType() { return roomType; }
-    public int getCapacity() { return capacity; }
+    public boolean isSuitableFor(Session s) {
+        return true;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
 }

@@ -1,32 +1,41 @@
-package src;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Course {
-    private String courseCode;
-    private String courseTitle;
-    private int yearGroup;
-    private String instructor;
-    private int theoryHours;
-    private int labHours;
-    private int studentCount;
-    private String requiredRoomType; // "Classroom" veya "Lab"
+    private String code;
+    private String title;
+    private int year;
+    private int students;
+    private List<Session> sessions = new ArrayList<>();
 
-    public Course(String courseCode, String courseTitle, int yearGroup, String instructor, int theoryHours, int labHours, int studentCount, String requiredRoomType) {
-        this.courseCode = courseCode;
-        this.courseTitle = courseTitle;
-        this.yearGroup = yearGroup;
-        this.instructor = instructor;
-        this.theoryHours = theoryHours;
-        this.labHours = labHours;
-        this.studentCount = studentCount;
-        this.requiredRoomType = requiredRoomType;
+    public Course(String code, String title, int year, int students) {
+        this.code = code;
+        this.title = title;
+        this.year = year;
+        this.students = students;
     }
 
-    public String getCourseCode() { return courseCode; }
-    public String getCourseTitle() { return courseTitle; }
-    public int getYearGroup() { return yearGroup; }
-    public String getInstructor() { return instructor; }
-    public int getTheoryHours() { return theoryHours; }
-    public int getLabHours() { return labHours; }
-    public int getStudentCount() { return studentCount; }
-    public String getRequiredRoomType() { return requiredRoomType; }
+    public String getCode() {
+        return code;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public int getStudents() {
+        return students;
+    }
+
+    public List<Session> getSessions() {
+        return sessions;
+    }
+
+    public void addSession(Session session) {
+        sessions.add(session);
+    }
 }
