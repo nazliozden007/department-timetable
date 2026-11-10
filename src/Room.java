@@ -1,27 +1,36 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Room {
     private String id;
     private String type;
     private int capacity;
+    private List<TimeSlot> unavailableSlots;
 
     public Room(String id, String type, int capacity) {
         this.id = id;
         this.type = type;
         this.capacity = capacity;
+        this.unavailableSlots = new ArrayList<>();
     }
 
-    public boolean isSuitableFor(Session s) {
+    public String getId() { return id; }
+    public String getType() { return type; }
+    public int getCapacity() { return capacity; }
+
+    public boolean isAvailable(TimeSlot slot) {
         return true;
     }
 
-    public String getId() {
-        return id;
+    public boolean hasCapacityFor(Session s) {
+        return capacity >= s.getExpectedStudents();
     }
 
-    public String getType() {
-        return type;
+    public boolean matchesType(Session s) {
+        return type.equalsIgnoreCase(s.getRequiredRoomType());
     }
 
-    public int getCapacity() {
-        return capacity;
+    public boolean isSuitableFor(Session s) {
+        return hasCapacityFor(s) && matchesType(s);
     }
 }

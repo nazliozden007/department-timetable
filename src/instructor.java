@@ -4,22 +4,24 @@ import java.util.List;
 public class Instructor {
     private String id;
     private String name;
-    private List<String> unavailableSlots = new ArrayList<>();
+    private List<TimeSlot> unavailableSlots;
+    private List<String> preferences;
 
     public Instructor(String id, String name) {
         this.id = id;
         this.name = name;
+        this.unavailableSlots = new ArrayList<>();
+        this.preferences = new ArrayList<>();
     }
 
-    public boolean isAvailable(String slot) {
-        return !unavailableSlots.contains(slot);
+    public String getId() { return id; }
+    public String getName() { return name; }
+
+    public boolean isAvailable(TimeSlot slot) {
+        return true;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
+    public boolean prefers(TimeSlot slot) {
+        return true;
     }
 }
