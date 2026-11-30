@@ -19,6 +19,14 @@ public class Room {
     public int getCapacity() { return capacity; }
 
     public boolean isAvailable(TimeSlot slot) {
+        if (slot == null) {
+            return false;
+        }
+        for (TimeSlot u : unavailableSlots) {
+            if (u != null && u.overlapsWith(slot)) {
+                return false;
+            }
+        }
         return true;
     }
 

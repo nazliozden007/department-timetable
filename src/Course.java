@@ -9,8 +9,13 @@ public class Course {
     private int theoryHours;
     private int labHours;
     private String instructorId;
+    private String roomType;
 
     public Course(String code, String title, int year, int students, int theoryHours, int labHours, String instructorId) {
+        this(code, title, year, students, theoryHours, labHours, instructorId, "Classroom");
+    }
+
+    public Course(String code, String title, int year, int students, int theoryHours, int labHours, String instructorId, String roomType) {
         this.code = code;
         this.title = title;
         this.year = year;
@@ -18,6 +23,7 @@ public class Course {
         this.theoryHours = theoryHours;
         this.labHours = labHours;
         this.instructorId = instructorId;
+        this.roomType = (roomType != null && !roomType.isEmpty()) ? roomType : "Classroom";
     }
 
     public String getCode() { return code; }
@@ -27,8 +33,17 @@ public class Course {
     public int getTheoryHours() { return theoryHours; }
     public int getLabHours() { return labHours; }
     public String getInstructorId() { return instructorId; }
+    public String getRoomType() { return roomType; }
 
     public List<Session> createSessions() {
-        return new ArrayList<>();
+        List<Session> sessions = new ArrayList<>();
+        if (theoryHours > 0) {
+            sessions.add(new Session(code, 'T', theoryHours, students, roomType, year, instructorId));
+        }
+        if (labHours > 0) {
+            String labRoomType = roomType.equalsIgnoreCase("Classroom") ? "Computer Lab" : roomType;
+            sessions.add(new Session(code, 'L', labHours, students, labRoomType, year, instructorId));
+        }
+        return sessions;
     }
 }
