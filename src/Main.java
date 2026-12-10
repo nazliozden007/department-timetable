@@ -1,3 +1,6 @@
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -25,11 +28,14 @@ public class Main {
                     List<Course> courses = loader.loadCourses("data/courses.csv");
                     List<Instructor> instructors = loader.loadInstructors("data/instructors.txt");
                     List<Room> rooms = loader.loadRooms("data/rooms.csv");
+                    List<String> constraints = loader.getConstraints();
                     scheduler.setData(courses, instructors, rooms);
+                    scheduler.setConstraints(constraints);
                     dataLoaded = true;
                     System.out.println("Loaded " + courses.size() + " courses, "
                             + instructors.size() + " instructors, "
-                            + rooms.size() + " rooms.");
+                            + rooms.size() + " rooms, "
+                            + constraints.size() + " constraints.");
                     for (String w : loader.getWarnings()) {
                         System.out.println("Warning: " + w);
                     }
@@ -41,7 +47,8 @@ public class Main {
                         scheduler.generateTimetable();
                         System.out.println("Timetable generated. Scheduled sessions: "
                                 + scheduler.getTimetable().getAssignments().size()
-                                + ", Unscheduled: " + scheduler.getUnscheduled().size());
+                                + ", Unscheduled: " + scheduler.getUnscheduled().size()
+                                + ", Soft warnings: " + scheduler.getSoftWarnings().size());
                     }
                 }
                 case 3 -> {
@@ -74,7 +81,15 @@ public class Main {
                         }
                     }
                 }
-                case 5 -> scheduler.printUnscheduledReport();
+                case 5 -> {
+                    scheduler.printUnscheduledReport();
+                    if (!scheduler.getSoftWarnings().isEmpty()) {
+                        System.out.println("Soft-constraint warnings:");
+                        for (String sw : scheduler.getSoftWarnings()) {
+                            System.out.println("- " + sw);
+                        }
+                    }
+                }
                 case 6 -> {
                     System.out.print("Enter session name to modify/remove (e.g. CSE101-T) or press Enter to cancel: ");
                     String targetName = in.nextLine().trim();
@@ -132,9 +147,29 @@ public class Main {
                         System.out.println("Invalid action.");
                     }
                 }
-                case 7 -> System.out.println(scheduler.generateClassroomRequestEmail());
+                case 7 -> {
+                    String draft = scheduler.generateClassroomRequestEmail();
+                    System.out.println(draft);
+                    if (!scheduler.getUnscheduled().isEmpty()) {
+                        System.out.print("Save this email to output/classroom_request_draft.txt? (y/n): ");
+                        String ans = in.nextLine().trim();
+                        if (ans.equalsIgnoreCase("y")) {
+                            File outDir = new File("output");
+                            if (!outDir.exists()) {
+                                outDir.mkdirs();
+                            }
+                            String emailPath = "output/classroom_request_draft.txt";
+                            try (FileWriter fw = new FileWriter(emailPath)) {
+                                fw.write(draft);
+                                System.out.println("Email draft saved to " + emailPath);
+                            } catch (IOException e) {
+                                System.out.println("Could not save email draft: " + e.getMessage());
+                            }
+                        }
+                    }
+                }
                 case 8 -> {
-                    java.io.File outDir = new java.io.File("output");
+                    File outDir = new File("output");
                     if (!outDir.exists()) {
                         outDir.mkdirs();
                     }

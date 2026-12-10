@@ -1,5 +1,5 @@
 DEPARTMENT COURSE TIMETABLE REPORT
 ==================================================
-CSE101-T (Year 1) | Monday 9:00-10:00 | Room: D101 (Lecture Hall)
-CSE101-L (Year 1) | Monday 10:00-11:00 | Room: D101 (Lecture Hall)
-CSE102-T (Year 2) | Monday 9:00-10:00 | Room: D102 (Classroom)
+CSE101-T (Year 1) | Monday 9:00-12:00 | Room: D101 (Lecture Hall)
+CSE101-L (Year 1) | Monday 12:00-14:00 | Room: D101 (Lecture Hall)
+CSE102-T (Year 2) | Monday 9:00-12:00 | Room: D102 (Classroom)

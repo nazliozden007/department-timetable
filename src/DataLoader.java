@@ -6,16 +6,23 @@ import java.util.List;
 
 public class DataLoader {
     private final List<String> warnings = new ArrayList<>();
+    private final List<String> constraints = new ArrayList<>();
 
     public List<String> getWarnings() {
         return warnings;
     }
 
+    public List<String> getConstraints() {
+        return constraints;
+    }
+
     public void loadAllData() {
         warnings.clear();
+        constraints.clear();
         loadCourses("data/courses.csv");
         loadRooms("data/rooms.csv");
         loadInstructors("data/instructors.txt");
+        loadConstraints("data/constraints.txt");
     }
 
     public List<Course> loadCourses(String filePath) {
@@ -115,6 +122,30 @@ public class DataLoader {
             warnings.add("Cannot read file " + filePath + ": " + e.getMessage());
         }
         return instructors;
+    }
+
+    public List<String> loadConstraints(String filePath) {
+        constraints.clear();
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            int lineNumber = 0;
+            while ((line = br.readLine()) != null) {
+                lineNumber++;
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+                    continue;
+                }
+                String[] parts = trimmed.split("\\|");
+                if (parts.length < 2) {
+                    warnings.add(filePath + ", line " + lineNumber + ": invalid constraint format -> skipped");
+                    continue;
+                }
+                constraints.add(trimmed);
+            }
+        } catch (IOException e) {
+            warnings.add("Cannot read file " + filePath + ": " + e.getMessage());
+        }
+        return constraints;
     }
 
     public boolean validateRecord(String line) {
