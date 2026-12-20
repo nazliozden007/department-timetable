@@ -2,6 +2,7 @@
 
 ## Team Members
 - Nazlican Ozden (nazliozden007)
+- Deniz Metin (denizmetin06)
 
 ## How to Run
 javac -d out src/*.java
