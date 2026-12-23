@@ -1,0 +1,15 @@
+# TC-19 Fixed time conflicts with availability
+# run: java -cp out Main data/tests/fixed_conflict
+# keys: 1 / 2 / 5 / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 1 requests.
+
+> Timetable generated. Scheduled: 7, Unscheduled: 3, Soft warnings: 0
+
+> Unscheduled sessions:
+- SENG201-T (Year 2, 3 h, 55 students) -> CONSTRAINT: Fixed time Friday 09:00-12:00 rejected by HC-07
+- SENG101-L (Year 1, 2 h, 70 students) -> NO ROOM: no Laboratory with capacity >= 70 (HC-05 / HC-06)
+- SENG201-L (Year 2, 2 h, 55 students) -> NO ROOM: no Laboratory with capacity >= 55 (HC-05 / HC-06)
+No soft-constraint warnings.
+
+> Goodbye!

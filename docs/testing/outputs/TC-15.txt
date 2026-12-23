@@ -1,0 +1,24 @@
+# TC-15 Soft constraint: preference and gap
+# run: java -cp out Main data/demo
+# keys: 1 / 2 / 6 / SENG401-L / 2 / Monday / 14 / B202 / y / 5 / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/demo/constraints.txt, line 3: course "SENG499" not found -> request ignored
+
+> Timetable generated. Scheduled: 8, Unscheduled: 2, Soft warnings: 0
+
+> Session to modify/remove (e.g. CSE101-T), Enter to cancel: Current: SENG401-L  | Software Project Management      | Year 4 | Dr. Aksoy    | Tuesday 09:00-11:00   | B202 (Laboratory)
+1. Remove  2. Move
+Action: New day (Monday-Friday): Start hour (9-16): Room ID: Warning SC-02: outside the preferred hours of Dr. Aksoy
+Warning SC-03: Year 4 gets a gap on Monday
+Apply the change anyway? (y/n): Assignment updated: SENG401-L -> Monday 14:00-16:00 in B202
+
+> Unscheduled sessions:
+- SENG101-L (Year 1, 2 h, 70 students) -> NO ROOM: no Laboratory with capacity >= 70 (HC-05 / HC-06)
+- SENG201-L (Year 2, 2 h, 55 students) -> NO ROOM: no Laboratory with capacity >= 55 (HC-05 / HC-06)
+Soft-constraint warnings:
+- SENG401-T - SC-03: Year 4 gets a gap on Monday
+- SENG401-L - SC-02: outside the preferred hours of Dr. Aksoy
+- SENG401-L - SC-03: Year 4 gets a gap on Monday
+
+> Goodbye!

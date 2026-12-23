@@ -1,0 +1,6 @@
+# id|name|unavailable slots|preferred slots
+INS01|Dr. Kaya
+INS02|Dr. Demir|Friday 09:00-17:00
+INS03|Dr. Yildiz
+INS04|Dr. Sahin|Monday 09:00-12:00
+INS05|Dr. Aksoy||Monday 09:00-12:00;Tuesday 09:00-12:00;Wednesday 09:00-12:00;Thursday 09:00-12:00;Friday 09:00-12:00

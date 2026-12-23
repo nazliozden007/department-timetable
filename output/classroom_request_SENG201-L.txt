@@ -1,0 +1,18 @@
+Subject: Classroom Request - SENG201-L
+
+Dear Student Affairs Office,
+
+We are preparing the department course timetable for the upcoming semester.
+A suitable room could not be assigned for the following session:
+
+Course: SENG201 - Object-Oriented Programming (Laboratory)
+Year group: 2
+Number of students: 55
+Required room type: Laboratory
+Duration: 2 h
+Requested time: Monday 09:00-11:00
+
+We kindly request your assistance in finding a room that meets these requirements.
+
+Best regards,
+Department Timetable Coordinator

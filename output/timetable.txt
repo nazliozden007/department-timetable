@@ -1,5 +1,22 @@
 DEPARTMENT COURSE TIMETABLE REPORT
-==================================================
-CSE101-T (Year 1) | Monday 9:00-12:00 | Room: D101 (Lecture Hall)
-CSE101-L (Year 1) | Monday 12:00-14:00 | Room: D101 (Lecture Hall)
-CSE102-T (Year 2) | Monday 9:00-12:00 | Room: D102 (Classroom)
+
+=== YEAR 1 ===
+SENG101-T  | Introduction to Software Engineering | Year 1 | Dr. Kaya     | Monday 09:00-12:00    | A101 (Classroom)
+
+=== YEAR 2 ===
+SENG201-T  | Object-Oriented Programming      | Year 2 | Dr. Demir    | Monday 12:00-15:00    | A101 (Classroom)
+SENG203-T  | Data Structures                  | Year 2 | Dr. Kaya     | Tuesday 09:00-12:00   | A101 (Classroom)
+SENG203-L  | Data Structures                  | Year 2 | Dr. Kaya     | Tuesday 12:00-14:00   | B202 (Laboratory)
+
+=== YEAR 3 ===
+SENG305-T  | Software Testing                 | Year 3 | Dr. Sahin    | Monday 12:00-15:00    | A102 (Classroom)
+SENG301-T  | Software Architecture            | Year 3 | Dr. Yildiz   | Wednesday 13:00-16:00 | A101 (Classroom)
+
+=== YEAR 4 ===
+SENG401-T  | Software Project Management      | Year 4 | Dr. Aksoy    | Monday 09:00-11:00    | A102 (Classroom)
+SENG401-L  | Software Project Management      | Year 4 | Dr. Aksoy    | Tuesday 09:00-11:00   | B202 (Laboratory)
+
+Unscheduled sessions:
+- SENG101-L (Year 1, 2 h, 70 students) -> NO ROOM: no Laboratory with capacity >= 70 (HC-05 / HC-06)
+- SENG201-L (Year 2, 2 h, 55 students) -> NO ROOM: no Laboratory with capacity >= 55 (HC-05 / HC-06)
+No soft-constraint warnings.

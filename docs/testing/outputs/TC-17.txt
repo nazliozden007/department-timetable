@@ -1,0 +1,15 @@
+# TC-17 Alternative room / time slot
+# run: java -cp out Main data/demo
+# keys: 1 / 2 / 3 / 2 / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/demo/constraints.txt, line 3: course "SENG499" not found -> request ignored
+
+> Timetable generated. Scheduled: 8, Unscheduled: 2, Soft warnings: 0
+
+> Enter year group (1-4): SENG201-T  | Object-Oriented Programming      | Year 2 | Dr. Demir    | Monday 12:00-15:00    | A101 (Classroom)
+SENG203-T  | Data Structures                  | Year 2 | Dr. Kaya     | Tuesday 09:00-12:00   | A101 (Classroom)
+SENG203-L  | Data Structures                  | Year 2 | Dr. Kaya     | Tuesday 12:00-14:00   | B202 (Laboratory)
+Not scheduled: SENG201-L -> see option 5
+
+> Goodbye!

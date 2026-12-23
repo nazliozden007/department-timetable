@@ -1,0 +1,12 @@
+# TC-21 Invalid input data
+# run: java -cp out Main data/tests/invalid
+# keys: 1 / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/tests/invalid/courses.csv, line 8: invalid number -> skipped
+Warning: data/tests/invalid/courses.csv, line 9: incomplete record -> skipped
+Warning: data/tests/invalid/courses.csv, line 10: unknown instructor "INS99" -> skipped
+Warning: data/tests/invalid/constraints.txt, line 3: course "SENG499" not found -> request ignored
+Warning: data/tests/invalid/constraints.txt, line 4: room "Z999" not found -> request ignored
+
+> Goodbye!

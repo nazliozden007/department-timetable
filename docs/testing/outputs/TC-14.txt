@@ -1,0 +1,15 @@
+# TC-14 Soft constraint: theory before lab
+# run: java -cp out Main data/demo
+# keys: 1 / 2 / 6 / SENG401-T / 2 / Thursday / 9 / A102 / n / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/demo/constraints.txt, line 3: course "SENG499" not found -> request ignored
+
+> Timetable generated. Scheduled: 8, Unscheduled: 2, Soft warnings: 0
+
+> Session to modify/remove (e.g. CSE101-T), Enter to cancel: Current: SENG401-T  | Software Project Management      | Year 4 | Dr. Aksoy    | Monday 09:00-11:00    | A102 (Classroom)
+1. Remove  2. Move
+Action: New day (Monday-Friday): Start hour (9-16): Room ID: Warning SC-01: laboratory is scheduled before theory
+Apply the change anyway? (y/n): The current assignment is kept.
+
+> Goodbye!

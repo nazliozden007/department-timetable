@@ -41,7 +41,8 @@ public class Course {
             sessions.add(new Session(code, 'T', theoryHours, students, roomType, year, instructorId));
         }
         if (labHours > 0) {
-            String labRoomType = roomType.equalsIgnoreCase("Classroom") ? "Computer Lab" : roomType;
+            // Laboratory blocks always need a laboratory, whatever the theory room type is.
+            String labRoomType = roomType.toLowerCase().contains("lab") ? roomType : "Laboratory";
             sessions.add(new Session(code, 'L', labHours, students, labRoomType, year, instructorId));
         }
         return sessions;

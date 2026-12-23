@@ -18,12 +18,11 @@ public class Room {
     public String getType() { return type; }
     public int getCapacity() { return capacity; }
 
+    public void addUnavailableSlot(TimeSlot slot) { unavailableSlots.add(slot); }
+
     public boolean isAvailable(TimeSlot slot) {
-        if (slot == null) {
-            return false;
-        }
         for (TimeSlot u : unavailableSlots) {
-            if (u != null && u.overlapsWith(slot)) {
+            if (u.overlapsWith(slot)) {
                 return false;
             }
         }
@@ -35,7 +34,10 @@ public class Room {
     }
 
     public boolean matchesType(Session s) {
-        return type.equalsIgnoreCase(s.getRequiredRoomType());
+        String needed = s.getRequiredRoomType();
+        // "Laboratory" and "Computer Lab" both count as laboratories.
+        boolean bothLabs = type.toLowerCase().contains("lab") && needed.toLowerCase().contains("lab");
+        return bothLabs || type.equalsIgnoreCase(needed);
     }
 
     public boolean isSuitableFor(Session s) {

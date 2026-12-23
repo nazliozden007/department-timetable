@@ -1,0 +1,24 @@
+# TC-03 Room conflict (booked room)
+# run: java -cp out Main data/demo
+# keys: 1 / 2 / 6 / SENG201-T / 2 / Tuesday / 9 / A101 / 4 / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/demo/constraints.txt, line 3: course "SENG499" not found -> request ignored
+
+> Timetable generated. Scheduled: 8, Unscheduled: 2, Soft warnings: 0
+
+> Session to modify/remove (e.g. CSE101-T), Enter to cancel: Current: SENG201-T  | Object-Oriented Programming      | Year 2 | Dr. Demir    | Monday 12:00-15:00    | A101 (Classroom)
+1. Remove  2. Move
+Action: New day (Monday-Friday): Start hour (9-16): Room ID: Modification REJECTED - HC-02: room A101 is already occupied at this time
+The current assignment is kept.
+
+> SENG101-T  | Introduction to Software Engineering | Year 1 | Dr. Kaya     | Monday 09:00-12:00    | A101 (Classroom)
+SENG401-T  | Software Project Management      | Year 4 | Dr. Aksoy    | Monday 09:00-11:00    | A102 (Classroom)
+SENG305-T  | Software Testing                 | Year 3 | Dr. Sahin    | Monday 12:00-15:00    | A102 (Classroom)
+SENG201-T  | Object-Oriented Programming      | Year 2 | Dr. Demir    | Monday 12:00-15:00    | A101 (Classroom)
+SENG203-T  | Data Structures                  | Year 2 | Dr. Kaya     | Tuesday 09:00-12:00   | A101 (Classroom)
+SENG401-L  | Software Project Management      | Year 4 | Dr. Aksoy    | Tuesday 09:00-11:00   | B202 (Laboratory)
+SENG203-L  | Data Structures                  | Year 2 | Dr. Kaya     | Tuesday 12:00-14:00   | B202 (Laboratory)
+SENG301-T  | Software Architecture            | Year 3 | Dr. Yildiz   | Wednesday 13:00-16:00 | A101 (Classroom)
+
+> Goodbye!

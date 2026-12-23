@@ -1,0 +1,28 @@
+digraph C {
+ graph [rankdir=TB, nodesep=0.3, ranksep=0.6, splines=spline];
+ node [shape=record, fontname="Helvetica", fontsize=12];
+ edge [fontname="Helvetica", fontsize=10];
+ Main [label="{Main|- in: Scanner\l- loader: DataLoader\l- scheduler: Scheduler\l- reports: ReportGenerator\l|+ main(args: String[]): void\l- loadData(folder: String): boolean\l- viewYear(): void\l- modify(): void\l- classroomRequest(): void\l}"];
+ DataLoader [label="{DataLoader|- warnings: List\<String\>\l- courses: List\<Course\>\l- instructors: List\<Instructor\>\l- rooms: List\<Room\>\l- constraints: List\<String\>\l|+ loadAllData(folder: String): void\l+ getWarnings(): List\<String\>\l- loadCourses(path: String): List\<Course\>\l- loadRooms(path: String): List\<Room\>\l- loadInstructors(path: String): List\<Instructor\>\l- loadConstraints(path: String): List\<String\>\l- validateConstraint(p: String[]): String\l}"];
+ Scheduler [style=bold, label="{Scheduler (scheduling algorithm)|- fixedSlots: Map\<String,TimeSlot\>\l- mandatoryRooms: Map\<String,Room\>\l- preferredRooms: Map\<String,Room\>\l- labBeforeTheoryAllowed: Set\<String\>\l- unscheduled: Map\<Session,String\>\l- noRoomSessions: Set\<Session\>\l|+ setData(c, i, r): void\l+ setConstraints(lines: List\<String\>): void\l+ generateTimetable(): void\l- scheduleFixedRequests(s: List\<Session\>): void\l- scheduleRemainingSessions(s: List\<Session\>): void\l+ checkHardConstraints(s: Session, t: TimeSlot, r: Room): String\l+ checkSoftConstraints(s: Session, t: TimeSlot): List\<String\>\l+ checkMove(a: Assignment, t: TimeSlot, r: Room): String\l+ move(a: Assignment, t: TimeSlot, r: Room): String\l+ removeAssignment(a: Assignment): void\l+ generateClassroomRequestEmail(s: Session): String\l}"];
+ Report [label="{ReportGenerator|- scheduler: Scheduler\l|+ formatAssignment(a: Assignment): String\l+ formatProblems(): String\l+ buildTimetableReport(): String\l+ save(text: String, path: String): boolean\l}"];
+ Timetable [label="{Timetable|- assignments: List\<Assignment\>\l|+ add(a: Assignment): void\l+ remove(a: Assignment): void\l+ find(name: String): Assignment\l+ isRoomFree(r: Room, t: TimeSlot): boolean\l+ isInstructorFree(id: String, t: TimeSlot): boolean\l+ isYearGroupFree(year: int, t: TimeSlot): boolean\l+ getTimetableForYear(year: int): List\<Assignment\>\l}"];
+ Assignment [label="{Assignment|- session: Session\l- timeSlot: TimeSlot\l- room: Room\l|+ getSession(): Session\l+ getTimeSlot(): TimeSlot\l+ getRoom(): Room\l}"];
+ Course [label="{Course|- code, title: String\l- year, students: int\l- theoryHours, labHours: int\l- instructorId: String\l- roomType: String\l|+ createSessions(): List\<Session\>\l}"];
+ Session [label="{Session|- courseCode: String\l- kind: char\l- hours, year: int\l- expectedStudents: int\l- requiredRoomType: String\l- instructorId: String\l|+ getName(): String\l}"];
+ Instructor [label="{Instructor|- id, name: String\l- unavailableSlots: List\<TimeSlot\>\l- preferredSlots: List\<TimeSlot\>\l|+ isAvailable(t: TimeSlot): boolean\l+ prefers(t: TimeSlot): boolean\l}"];
+ Room [label="{Room|- id, type: String\l- capacity: int\l- unavailableSlots: List\<TimeSlot\>\l|+ isAvailable(t: TimeSlot): boolean\l+ hasCapacityFor(s: Session): boolean\l+ matchesType(s: Session): boolean\l+ isSuitableFor(s: Session): boolean\l}"];
+ TimeSlot [label="{TimeSlot|- day: String\l- startHour, endHour: int\l|+ overlapsWith(o: TimeSlot): boolean\l+ isInside(o: TimeSlot): boolean\l+ isValidWorkingHours(): boolean\l+ parse(text: String): TimeSlot\l}"];
+ edge [arrowhead=vee];
+ Main -> DataLoader [label="1"]; Main -> Scheduler [label="1"]; Main -> Report [label="1"];
+ Report -> Scheduler [label="1"];
+ Scheduler -> Timetable [label="1", arrowtail=diamond, dir=both];
+ Scheduler -> Course [label="0..*", arrowtail=odiamond, dir=both];
+ Scheduler -> Instructor [label="0..*", arrowtail=odiamond, dir=both];
+ Scheduler -> Room [label="0..*", arrowtail=odiamond, dir=both];
+ Timetable -> Assignment [label="0..*", arrowtail=diamond, dir=both];
+ Assignment -> Session [label="1"]; Assignment -> Room [label="1"]; Assignment -> TimeSlot [label="1"];
+ Course -> Session [label="creates 1..2", style=dashed];
+ Instructor -> TimeSlot [label="0..*"]; Room -> TimeSlot [label="0..*"];
+ DataLoader -> Course [style=dashed, label="creates"]; DataLoader -> Instructor [style=dashed]; DataLoader -> Room [style=dashed];
+}

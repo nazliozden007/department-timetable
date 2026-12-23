@@ -1,0 +1,35 @@
+# TC-20 Classroom request email
+# run: java -cp out Main data/demo
+# keys: 1 / 2 / 7 / 2 / y / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/demo/constraints.txt, line 3: course "SENG499" not found -> request ignored
+
+> Timetable generated. Scheduled: 8, Unscheduled: 2, Soft warnings: 0
+
+> Sessions without a suitable room:
+1. SENG101-L (70 students, Laboratory, 2 h)
+2. SENG201-L (55 students, Laboratory, 2 h)
+Select a session: ------------------- EMAIL DRAFT -------------------
+Subject: Classroom Request - SENG201-L
+
+Dear Student Affairs Office,
+
+We are preparing the department course timetable for the upcoming semester.
+A suitable room could not be assigned for the following session:
+
+Course: SENG201 - Object-Oriented Programming (Laboratory)
+Year group: 2
+Number of students: 55
+Required room type: Laboratory
+Duration: 2 h
+Requested time: Monday 09:00-11:00
+
+We kindly request your assistance in finding a room that meets these requirements.
+
+Best regards,
+Department Timetable Coordinator
+---------------------------------------------------
+Save this email to a file? (y/n): Saved to output/classroom_request_SENG201-L.txt
+
+> Goodbye!

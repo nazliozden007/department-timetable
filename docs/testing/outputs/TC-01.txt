@@ -1,0 +1,13 @@
+# TC-01 Successful automatic assignment
+# run: java -cp out Main data/demo
+# keys: 1 / 2 / 3 / 1 / 0
+
+> Loaded 6 courses, 5 instructors, 4 rooms, 2 requests.
+Warning: data/demo/constraints.txt, line 3: course "SENG499" not found -> request ignored
+
+> Timetable generated. Scheduled: 8, Unscheduled: 2, Soft warnings: 0
+
+> Enter year group (1-4): SENG101-T  | Introduction to Software Engineering | Year 1 | Dr. Kaya     | Monday 09:00-12:00    | A101 (Classroom)
+Not scheduled: SENG101-L -> see option 5
+
+> Goodbye!

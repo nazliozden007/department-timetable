@@ -1,0 +1,34 @@
+digraph F {
+ graph [rankdir=TB, nodesep=0.35, ranksep=0.28];
+ node [shape=box, fontname="Helvetica", fontsize=11, style=rounded];
+ edge [fontname="Helvetica", fontsize=10];
+ start [shape=oval, label="Start"];
+ load [label="1. Load courses.csv, instructors.txt, rooms.csv,\nconstraints.txt (bad records: warning, skipped)"];
+ split [label="2. Create sessions and identify fixed-time sessions"];
+ fq [shape=diamond, label="Fixed session left?"];
+ ftry [label="Try each room for the fixed slot:\n6. check hard constraints"];
+ fok [shape=diamond, label="7. A room passes?"];
+ pick [shape=diamond, label="3. Unscheduled\nflexible session left?"];
+ slot [label="4. Next day / start hour\n(candidate time slot)"];
+ room [label="5. Next room (requested room first)"];
+ check [shape=diamond, label="6-7. Any hard constraint\nHC-01..HC-09 violated?"];
+ score [label="Count soft violations (SC-01..SC-03);\nkeep candidate if it has the fewest so far"];
+ more [shape=diamond, label="8. More rooms or slots?"];
+ found [shape=diamond, label="Valid candidate kept?"];
+ rec [label="9. Record assignment"];
+ fail [label="10. Leave unscheduled:\nNO ROOM or CONSTRAINT"];
+ done [label="11. Show summary, unscheduled sessions and warnings"];
+ end [shape=oval, label="End"];
+ start -> load -> split -> fq;
+ fq -> ftry [label="yes"]; ftry -> fok; fok -> rec2 [label="yes"]; fok -> fail2 [label="no"];
+ rec2 [label="9. Record assignment"]; fail2 [label="10. Record as unscheduled"];
+ rec2 -> fq; fail2 -> fq;
+ fq -> pick [label="no"];
+ pick -> slot [label="yes"]; slot -> room -> check;
+ check -> more [label="yes (reject)"]; check -> score [label="no"]; score -> more;
+ more -> slot [label="yes: try alternative"];
+ more -> found [label="no"];
+ found -> rec [label="yes"]; found -> fail [label="no"];
+ rec -> pick; fail -> pick;
+ pick -> done [label="no"]; done -> end;
+}

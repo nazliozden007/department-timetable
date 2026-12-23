@@ -1,0 +1,13 @@
+# TC-22 Missing input file
+# run: java -cp out Main data/tests/missing
+# keys: 1 / 2 / 0
+
+> Loaded 6 courses, 5 instructors, 0 rooms, 1 requests.
+Warning: Cannot read file data/tests/missing/rooms.csv (missing or unreadable)
+Warning: data/tests/missing/constraints.txt, line 2: room "B202" not found -> request ignored
+Warning: data/tests/missing/constraints.txt, line 3: course "SENG499" not found -> request ignored
+Error: courses and rooms are required. Fix the input files and load again.
+
+> Please load input data first (option 1).
+
+> Goodbye!
